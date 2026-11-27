@@ -1,0 +1,50 @@
+DO $$
+DECLARE
+  v_cat_id uuid := '5fdcaabd-3613-4ef6-aa5f-67990aa196eb';
+  v_sort integer := 1560;
+BEGIN
+  INSERT INTO pet_products (category_id, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key, sort_order)
+  SELECT v_cat_id, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key, v_sort + n
+  FROM (VALUES
+    (0, 'inaba-kinnodashi-tuna-salmon-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Тунец Магуро и тунец Кацуо с семгой', '60 г', 'Инаба (Inaba)', 186, NULL::numeric, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL::text),
+    (1, 'inaba-kinnodashi-tuna-halibut-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Тунец Магуро и тунец Кацуо с палтусом', '60 г', 'Инаба (Inaba)', 186, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (2, 'inaba-kinnodashi-chicken-scallop-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Куриное филе со вкусом морского гребешка', '60 г', 'Инаба (Inaba)', 164, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (3, 'inaba-kinnodashi-tuna-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Тунец Магуро и тунец Кацуо', '60 г', 'Инаба (Inaba)', 186, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (4, 'inaba-kinnodashi-tuna-scallop-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Тунец Магуро и тунец Кацуо со вкусом морского гребешка', '60 г', 'Инаба (Inaba)', 186, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (5, 'inaba-kinnodashi-chicken-shirasu-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Куриное филе с мальками ширасу', '60 г', 'Инаба (Inaba)', 164, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (6, 'inaba-kinnodashi-chicken-beef-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Куриное филе с говядиной', '60 г', 'Инаба (Inaba)', 164, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (7, 'inaba-kinnodashi-chicken-katsuobushi-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Куриное филе с кацуобуси', '60 г', 'Инаба (Inaba)', 164, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (8, 'inaba-kinnodashi-tuna-chicken-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Тунец Магуро и тунец Кацуо с куриным филе', '60 г', 'Инаба (Inaba)', 186, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (9, 'inaba-kinnodashi-tuna-surimi-crab-60', 'ИНАБА INABA CIAO Kinnodashi пауч для кошек Тунец Магуро и тунец Кацуо с крабом сурими', '60 г', 'Инаба (Inaba)', 186, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (10, 'avz-fitodoc-paw-wipes-15', 'АВЗ FITODOC Влажные салфетки для лап для кошек и собак', '15 шт', 'Агроветзащита (АВЗ)', 91, NULL, NULL, 'from-[#e4f0dc] to-[#f7fbf2]', NULL),
+    (11, 'hakase-arekkusu-tofu-coffee-6', 'HAKASE AREKKUSU TOFU COFFEE Наполнитель для кошачьего туалета комкующийся растительный Тофу Кофе', '6 л', 'Хакасе Арекусу (Hakase Arekkusu)', 891, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (12, 'pro-plan-sterilised-senior-turkey-04', 'ПРО ПЛАН Sterilised Senior сухой корм для пожилых стерилизованных кошек и кастрированных котов Индейка', '0.4 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-senior-turkey'),
+    (13, 'pro-plan-sterilised-senior-turkey-15', 'ПРО ПЛАН Sterilised Senior сухой корм для пожилых стерилизованных кошек и кастрированных котов Индейка', '1.5 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-senior-turkey'),
+    (14, 'pro-plan-delicate-kitten-turkey-04', 'ПРО ПЛАН Delicate Kitten сухой корм для котят с чувствительным пищеварением Индейка', '0.4 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-delicate-kitten-turkey'),
+    (15, 'pro-plan-delicate-kitten-turkey-15', 'ПРО ПЛАН Delicate Kitten сухой корм для котят с чувствительным пищеварением Индейка', '1.5 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-delicate-kitten-turkey'),
+    (16, 'pro-plan-sterilised-adult-salmon-04', 'ПРО ПЛАН Sterilised Adult сухой корм для стерилизованных кошек и кастрированных котов Лосось', '0.4 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-adult-salmon'),
+    (17, 'pro-plan-sterilised-adult-salmon-15', 'ПРО ПЛАН Sterilised Adult сухой корм для стерилизованных кошек и кастрированных котов Лосось', '1.5 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-adult-salmon'),
+    (18, 'pro-plan-sterilised-adult-sensitive-chicken-04', 'ПРО ПЛАН Sterilised Adult сухой корм для стерилизованных кошек и кастрированных котов с чувствительным пищеварением Курица', '0.4 кг', 'Пурина Про План (Pro Plan)', 718, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-adult-sensitive-chicken'),
+    (19, 'pro-plan-sterilised-adult-sensitive-chicken-15', 'ПРО ПЛАН Sterilised Adult сухой корм для стерилизованных кошек и кастрированных котов с чувствительным пищеварением Курица', '1.5 кг', 'Пурина Про План (Pro Plan)', 718, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-adult-sensitive-chicken'),
+    (20, 'pro-plan-sterilised-adult-rabbit-04', 'ПРО ПЛАН Sterilised Adult сухой корм для стерилизованных кошек и кастрированных котов Кролик', '0.4 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-adult-rabbit'),
+    (21, 'pro-plan-sterilised-adult-rabbit-15', 'ПРО ПЛАН Sterilised Adult сухой корм для стерилизованных кошек и кастрированных котов Кролик', '1.5 кг', 'Пурина Про План (Pro Plan)', 669, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'pro-plan-sterilised-adult-rabbit'),
+    (22, 'pro-plan-pouch-indoor-turkey-jelly', 'ПРО ПЛАН пауч 85г Indoor для взрослых кошек живущих дома, с индейкой в желе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (23, 'pro-plan-pouch-kitten-chicken-jelly', 'ПРО ПЛАН пауч 85г Kitten для котят с курицей в желе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (24, 'pro-plan-pouch-adult-lamb-jelly', 'ПРО ПЛАН пауч 85г Adult для взрослых кошек с ягненком в желе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (25, 'pro-plan-pouch-sterilised-turkey-jelly', 'ПРО ПЛАН пауч 85г Sterilised для стерилизованных кошек и кастрированных котов, с индейкой в желе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (26, 'pro-plan-pouch-adult-duck-sauce', 'ПРО ПЛАН пауч 85г Adult для взрослых кошек с уткой в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (27, 'pro-plan-pouch-indoor-salmon-sauce', 'ПРО ПЛАН пауч 85г Indoor для взрослых кошек живущих дома, с лососем в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (28, 'pro-plan-pouch-kitten-turkey-sauce', 'ПРО ПЛАН пауч 85г Kitten для котят с индейкой в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (29, 'pro-plan-pouch-delicate-ocean-fish-sauce', 'ПРО ПЛАН пауч 85г Delicate для кошек с чувствительным пищеварением, с океанической рыбой в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (30, 'pro-plan-pouch-sterilised-chicken-sauce', 'ПРО ПЛАН пауч 85г Sterilised для стерилизованных кошек и кастрированных котов, с курицей в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (31, 'pro-plan-pouch-sterilised-beef-sauce', 'ПРО ПЛАН пауч 85г Sterilised для стерилизованных кошек и кастрированных котов с говядиной в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (32, 'pro-plan-pouch-sterilised-ocean-fish-jelly', 'ПРО ПЛАН пауч 85г Sterilised для стерилизованных кошек и кастрированных котов, с океанической рыбой в желе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (33, 'pro-plan-pouch-delicate-turkey-sauce', 'ПРО ПЛАН пауч 85г Delicate для кошек с чувствительным пищеварением с индейкой в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (34, 'pro-plan-pouch-kitten-beef-sauce', 'ПРО ПЛАН пауч 85г Kitten для котят с говядиной в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (35, 'pro-plan-pouch-derma-care-cod-sauce', 'ПРО ПЛАН пауч 85г Derma Care для взрослых кошек для здоровья кожи и красоты шерсти с треской в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (36, 'pro-plan-pouch-adult-turkey-jelly', 'ПРО ПЛАН пауч 85г Adult для взрослых кошек с индейкой в желе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (37, 'pro-plan-pouch-sterilised-duck-sauce', 'ПРО ПЛАН пауч 85г Sterilised для стерилизованных кошек и кастрированных котов, с уткой в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (38, 'pro-plan-pouch-sterilised-ocean-fish-sauce', 'ПРО ПЛАН пауч 85г Sterilised для стерилизованных кошек и кастрированных котов, с океанической рыбой в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (39, 'pro-plan-pouch-delicate-lamb-sauce', 'ПРО ПЛАН пауч 85г Delicate для кошек с чувствительным пищеварением, с ягненком в соусе', '85 г', 'Пурина Про План (Pro Plan)', 106, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL)
+  ) AS v(n, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key);
+END $$;

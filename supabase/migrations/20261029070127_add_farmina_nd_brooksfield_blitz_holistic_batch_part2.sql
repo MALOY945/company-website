@@ -1,0 +1,45 @@
+DO $$
+DECLARE
+  v_cat_id uuid := '5fdcaabd-3613-4ef6-aa5f-67990aa196eb';
+  v_sort integer := 1700;
+BEGIN
+  INSERT INTO pet_products (category_id, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key, sort_order)
+  SELECT v_cat_id, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key, v_sort + n
+  FROM (VALUES
+    (0, 'farmina-nd-ocean-herring-pumpkin-orange-adult', 'ФАРМИНА N&D Cat Ocean Herring, Pumpkin & Orange Adult сухой беззерновой корм для взрослых кошек Сельдь, тыква и апельсин', '', 'Фармина (Farmina)', 4229::numeric, NULL::numeric, NULL::text, 'from-[#f1e4d3] to-[#fffaf1]', NULL::text),
+    (1, 'farmina-nd-ocean-herring-orange-adult', 'ФАРМИНА N&D Cat Ocean Herring & Orange Adult сухой беззерновой корм для взрослых кошек Сельдь и апельсин', '', 'Фармина (Farmina)', 4229, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (2, 'farmina-nd-ocean-neutered-herring-orange-adult', 'ФАРМИНА N&D Cat Ocean Neutered Herring & Orange Adult сухой беззерновой корм для стерилизованных кошек Сельдь и апельсин', '', 'Фармина (Farmina)', 4059, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (3, 'farmina-nd-prime-cat-lamb-blueberry-can-80', 'ФАРМИНА N&D Prime Cat Lamb & Blueberry беззерновые консервы для взрослых кошек Ягненок и черника', '80 г', 'Фармина (Farmina)', 197, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (4, 'farmina-nd-pumpkin-cat-quail-pumpkin-can-80', 'ФАРМИНА N&D Pumpkin Cat Quail & Pumpkin беззерновые консервы для взрослых кошек Перепел и Тыква', '80 г', 'Фармина (Farmina)', 212, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (5, 'farmina-nd-pumpkin-cat-venison-pumpkin-can-80', 'ФАРМИНА N&D Pumpkin Cat Venison & Pumpkin беззерновые консервы для взрослых кошек Оленина и Тыква', '80 г', 'Фармина (Farmina)', 229, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (6, 'farmina-nd-pumpkin-cat-lamb-pumpkin-blueberry-can-80', 'ФАРМИНА N&D Pumpkin Cat Lamb, Pumpkin & Blueberry беззерновые консервы для взрослых кошек Ягненок, Тыква и Черника', '80 г', 'Фармина (Farmina)', 212, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (7, 'farmina-nd-prime-kitten-chicken-pomegranate-can-80', 'ФАРМИНА N&D Prime Kitten Chicken & Pomegranate беззерновые консервы для котят Курица и гранат', '80 г', 'Фармина (Farmina)', 212, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (8, 'farmina-nd-prime-cat-chicken-pomegranate-can-80', 'ФАРМИНА N&D Prime Cat Chicken & Pomegranate беззерновые консервы для взрослых кошек Курица и гранат', '80 г', 'Фармина (Farmina)', 197, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (9, 'brooksfield-kitten-veal-sauce-85', 'БРУКСФИЛД BROOKSFIELD KITTEN пауч для котят Телятина в соусе', '85 г', 'Бруксфилд (Brooksfield)', 95, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (10, 'brooksfield-adult-cat-chicken-sauce-85', 'БРУКСФИЛД BROOKSFIELD ADULT Cat Chicken пауч для взрослых кошек Курица в соусе', '85 г', 'Бруксфилд (Brooksfield)', 95, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (11, 'brooksfield-adult-cat-veal-jelly-85', 'БРУКСФИЛД BROOKSFIELD ADULT Cat Veal пауч для взрослых кошек Телятина в желе', '85 г', 'Бруксфилд (Brooksfield)', 95, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (12, 'brooksfield-sterilized-light-turkey-sauce-85', 'БРУКСФИЛД BROOKSFIELD ADULT Sterilized Light пауч для взрослых стерилизованных кошек Индейка в соусе', '85 г', 'Бруксфилд (Brooksfield)', 95, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (13, 'blitz-holistic-veal-kidney-pate-01', 'БЛИТЦ BLITZ Holistic консервы для взрослых кошек Телятина с почками, мясной паштет', '0.1 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-veal-kidney-pate'),
+    (14, 'blitz-holistic-veal-kidney-pate-02', 'БЛИТЦ BLITZ Holistic консервы для взрослых кошек Телятина с почками, мясной паштет', '0.2 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-veal-kidney-pate'),
+    (15, 'blitz-holistic-salmon-shrimp-souffle-01', 'БЛИТЦ BLITZ Holistic консервы для взрослых кошек Лосось с креветками, нежное суфле', '0.1 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-salmon-shrimp-souffle'),
+    (16, 'blitz-holistic-salmon-shrimp-souffle-02', 'БЛИТЦ BLITZ Holistic консервы для взрослых кошек Лосось с креветками, нежное суфле', '0.2 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-salmon-shrimp-souffle'),
+    (17, 'blitz-holistic-sterilised-rabbit-turkey-souffle-01', 'БЛИТЦ BLITZ Holistic консервы для стерилизованных кошек Кролик с индейкой, нежное суфле', '0.1 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-sterilised-rabbit-turkey-souffle'),
+    (18, 'blitz-holistic-sterilised-rabbit-turkey-souffle-02', 'БЛИТЦ BLITZ Holistic консервы для стерилизованных кошек Кролик с индейкой, нежное суфле', '0.2 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-sterilised-rabbit-turkey-souffle'),
+    (19, 'blitz-holistic-sterilised-duck-turkey-pate-01', 'БЛИТЦ BLITZ Holistic консервы для стерилизованных кошек Утка с индейкой, мясной паштет', '0.1 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-sterilised-duck-turkey-pate'),
+    (20, 'blitz-holistic-sterilised-duck-turkey-pate-02', 'БЛИТЦ BLITZ Holistic консервы для стерилизованных кошек Утка с индейкой, мясной паштет', '0.2 кг', 'Блитц (Blitz)', NULL, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', 'blitz-holistic-sterilised-duck-turkey-pate'),
+    (21, 'blitz-holistic-starter-turkey-souffle-200', 'БЛИТЦ BLITZ Holistic Starter консервы для котят, беременных и кормящих кошек Индейка, суфле', '200 г', 'Блитц (Blitz)', 230, NULL, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (22, 'blitz-holistic-adult-quail-turkey-pouch', 'БЛИТЦ BLITZ Holistic пауч для взрослых кошек Перепёлка с индейкой, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 78, 91, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (23, 'blitz-holistic-adult-shrimp-turkey-pouch', 'БЛИТЦ BLITZ Holistic пауч для взрослых кошек Креветки с индейкой, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 78, 91, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (24, 'blitz-holistic-sterilised-duck-salmon-pouch', 'БЛИТЦ BLITZ Holistic пауч для стерилизованных кошек Утка с лососем, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 78, 91, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (25, 'blitz-sensitive-adult-turkey-liver-pouch', 'БЛИТЦ BLITZ Sensitive пауч для взрослых кошек Индейка с печенью, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 66, 75, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (26, 'blitz-sensitive-adult-salmon-turkey-pouch', 'БЛИТЦ BLITZ Sensitive пауч для взрослых кошек Лосось с индейкой, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 75, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (27, 'blitz-sensitive-sterilised-rabbit-cranberry-pouch', 'БЛИТЦ BLITZ Sensitive Sterilised пауч для стерилизованных кошек Кролик и клюква, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 66, 75, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (28, 'blitz-sensitive-sterilised-turkey-cranberry-pouch', 'БЛИТЦ BLITZ Sensitive Sterilised пауч для стерилизованных кошек Индейка и клюква, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 75, NULL, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (29, 'blitz-sensitive-sterilised-rabbit-turkey-pouch', 'БЛИТЦ BLITZ Sensitive Sterilised пауч для стерилизованных кошек Кролик с индейкой, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 66, 75, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (30, 'blitz-classic-adult-chicken-turkey-jelly-pouch', 'БЛИТЦ BLITZ Classic пауч для взрослых кошек Курица с индейкой, нежные кусочки в желе', '85 г', 'Блитц (Blitz)', 66, 75, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (31, 'blitz-classic-adult-chicken-giblets-pouch', 'БЛИТЦ BLITZ Classic пауч для взрослых кошек Курица с потрошками, нежные кусочки в соусе', '85 г', 'Блитц (Blitz)', 66, 75, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (32, 'blitz-sensitive-adult-lamb-turkey-jelly-pouch', 'БЛИТЦ BLITZ Sensitive пауч для взрослых кошек Ягнёнок с индейкой, нежные кусочки в желе', '85 г', 'Блитц (Blitz)', 66, 75, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (33, 'blitz-classic-sterilised-chicken-cranberry-jelly-pouch', 'БЛИТЦ BLITZ Classic Sterilised пауч для стерилизованных кошек Курица и брусника, нежные кусочки в желе', '85 г', 'Блитц (Blitz)', 66, 75, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (34, 'hakase-arekkusu-tofu-6', 'HAKASE AREKKUSU TOFU Наполнитель для кошачьего туалета комкующийся растительный Тофу', '6 л', 'Хакасе Арекусу (Hakase Arekkusu)', 891, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL)
+  ) AS v(n, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key);
+END $$;

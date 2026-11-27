@@ -1,0 +1,62 @@
+DO $$
+DECLARE
+  v_cat_id uuid := '5fdcaabd-3613-4ef6-aa5f-67990aa196eb';
+  v_sort integer := 1380;
+BEGIN
+  INSERT INTO pet_products (category_id, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key, sort_order)
+  SELECT v_cat_id, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key, v_sort + n
+  FROM (VALUES
+    (0, 'organic-choice-pouch-kitten-turkey-lamb-berries', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для котят Индейка с ягненком и ягодами в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL::text),
+    (1, 'organic-choice-pouch-sterilised-goose-liver', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для стерилизованных кошек Гусь с куриной печенью в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (2, 'organic-choice-pouch-sterilised-turkey-berries', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для стерилизованных кошек Индейка с ягодами в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (3, 'organic-choice-pouch-adult-lamb-berries', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для кошек Ягненок с ягодами в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (4, 'organic-choice-pouch-goose-lamb-berries', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для кошек Гусь с ягненком и ягодами в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (5, 'organic-choice-pouch-duck-batat', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для кошек Утка с бататом в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (6, 'organic-choice-pouch-veal-berries', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) пауч для кошек Телятина с ягодами в соусе', '', 'Органик Чойс (Organic Choice)', 78, 89, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (7, 'organic-choice-vet-recovery-340', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) VET Recovery консервы для собак и кошек Восстановительная диета', '340 г', 'Органик Чойс (Organic Choice)', 324, NULL, NULL, 'from-[#e4f0dc] to-[#f7fbf2]', NULL),
+    (8, 'organic-choice-vet-urinary-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) VET Urinary консервы для кошек Профилактическое питание для профилактики МКБ', '240 г', 'Органик Чойс (Organic Choice)', 286, NULL, NULL, 'from-[#e4f0dc] to-[#f7fbf2]', NULL),
+    (9, 'organic-choice-vet-renal-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) VET Renal консервы для кошек Профилактическое питание при почечной недостаточности', '240 г', 'Органик Чойс (Organic Choice)', 286, NULL, 'Новинка', 'from-[#e4f0dc] to-[#f7fbf2]', NULL),
+    (10, 'organic-choice-vet-gastrointestinal-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) VET Gastrointestinal консервы для кошек Профилактическое питание с чувствительным пищеварением и нарушением работы ЖКТ', '240 г', 'Органик Чойс (Organic Choice)', 286, NULL, NULL, 'from-[#e4f0dc] to-[#f7fbf2]', NULL),
+    (11, 'organic-choice-kitten-turkey-lamb-berries', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) консервы для котят Индейка с ягненком и ягодами', '', 'Органик Чойс (Organic Choice)', 287, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (12, 'organic-choice-veal-berries-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) консервы для кошек Телятина с ягодами', '240 г', 'Органик Чойс (Organic Choice)', 287, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (13, 'organic-choice-duck-batat-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) консервы для кошек Утка с бататом', '240 г', 'Органик Чойс (Organic Choice)', 287, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (14, 'organic-choice-lamb-berries-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) консервы для кошек Ягненок с ягодами', '240 г', 'Органик Чойс (Organic Choice)', 287, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (15, 'organic-choice-goose-lamb-berries-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) консервы для кошек Гусь с ягненком и ягодами', '240 г', 'Органик Чойс (Organic Choice)', 287, NULL, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (16, 'organic-choice-sterilised-goose-liver-240', 'ОРГАНИК ЧОЙС (ORGANIC CHOICE) консервы для стерилизованных кошек и кастрированных котов Гусь с куриной печенью', '240 г', 'Органик Чойс (Organic Choice)', 287, NULL, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (17, 'brooksfield-adult-sterilized-light-salmon-jelly', 'БРУКСФИЛД BROOKSFIELD ADULT Sterilized Light пауч для взрослых стерилизованных кошек Лосось в желе', '85 г', 'Бруксфилд (Brooksfield)', 95, NULL, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (18, 'perfect-fit-immunity-beef-jelly', 'ПЕРФЕКТ ФИТ пауч для взрослых кошек IMMUNITY Усиленная поддержка иммунитета, с говядиной в желе, с добавлением семян льна', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (19, 'perfect-fit-immunity-turkey-spirulina', 'ПЕРФЕКТ ФИТ пауч для взрослых кошек IMMUNITY Усиленная поддержка иммунитета, с индейкой в желе, с добавлением спирулины', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (20, 'perfect-fit-sterilised-7plus-chicken', 'ПЕРФЕКТ ФИТ пауч для стерилизованных кошек старше 7 лет с Курицей в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (21, 'perfect-fit-kitten-chicken', 'ПЕРФЕКТ ФИТ пауч для котят с Курицей в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (22, 'perfect-fit-adult-beef-sauce', 'ПЕРФЕКТ ФИТ пауч для взрослых кошек с Говядиной в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (23, 'perfect-fit-skin-coat-turkey', 'ПЕРФЕКТ ФИТ пауч для кошек для здоровья кожи и шерсти с Индейкой в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (24, 'perfect-fit-sensitive-turkey', 'ПЕРФЕКТ ФИТ пауч для кошек с чувствительным пищеварением с Индейкой в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (25, 'perfect-fit-sensitive-salmon', 'ПЕРФЕКТ ФИТ пауч для кошек с чувствительным пищеварением с Лососем в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (26, 'perfect-fit-sterilised-chicken', 'ПЕРФЕКТ ФИТ пауч для стерилизованных кошек с Курицей в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, NULL, 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (27, 'perfect-fit-sterilised-rabbit', 'ПЕРФЕКТ ФИТ пауч для стерилизованных кошек с Кроликом в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (28, 'perfect-fit-sterilised-beef-sauce', 'ПЕРФЕКТ ФИТ пауч для стерилизованных кошек с Говядиной в соусе', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (29, 'perfect-fit-sterilised-beef-pate', 'ПЕРФЕКТ ФИТ пауч для стерилизованных кошек с Говядиной паштет', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Акция', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (30, 'perfect-fit-sterilised-turkey-pate', 'ПЕРФЕКТ ФИТ пауч для стерилизованных кошек с Индейкой паштет', '75 г', 'Перфект Фит (Perfect Fit)', 44, 52, 'Новинка', 'from-[#f1e4d3] to-[#fffaf1]', NULL),
+    (31, 'zolotoy-kot-fresh-trail-34', 'ЗОЛОТОЙ КОТ Fresh Trail Наполнитель впитывающий', '3,4 кг', 'Золотой Кот', 837, NULL, 'Новинка', 'from-[#e4e9f5] to-[#f6f7fc]', 'zolotoy-kot-fresh-trail'),
+    (32, 'zolotoy-kot-fresh-trail-68', 'ЗОЛОТОЙ КОТ Fresh Trail Наполнитель впитывающий', '6,8 кг', 'Золотой Кот', 837, NULL, 'Новинка', 'from-[#e4e9f5] to-[#f6f7fc]', 'zolotoy-kot-fresh-trail'),
+    (33, 'superdesign-double-bowl-red', 'СУПЕРДИЗАЙН SuperDesign Миска двойная на подставке, красная', '2×160 мл', 'SuperDesign', 862, NULL, 'Новинка', 'from-[#dce5e4] to-[#f6fbfa]', NULL),
+    (34, 'superdesign-double-bowl-white', 'СУПЕРДИЗАЙН SuperDesign Миска двойная на подставке, белая', '2×160 мл', 'SuperDesign', 862, NULL, 'Новинка', 'from-[#dce5e4] to-[#f6fbfa]', NULL),
+    (35, 'triol-geyser-fountain-2l', 'ТРИОЛ Фонтан питьевой для животных "Гейзер"', '2 л, d200×160 мм', 'Триол (Triol)', 4396, NULL, 'Новинка', 'from-[#dce5e4] to-[#f6fbfa]', NULL),
+    (36, 'triol-holiday-bowl-mat', 'ТРИОЛ Коврик под миску "Праздник", серия NEW YEAR', '430×280 мм', 'Триол (Triol)', 306, NULL, 'Новинка', 'from-[#dce5e4] to-[#f6fbfa]', NULL),
+    (37, 'triol-active-game-17-mice', 'ТРИОЛ Набор игрушек для кошек "Активная игра 17" (3 мыши)', '3 мыши 55 мм', 'Триол (Triol)', 242, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (38, 'triol-rainbow-mice-set', 'ТРИОЛ Набор игрушек для кошек 3 радужные мыши', '50 мм', 'Триол (Triol)', 193, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (39, 'triol-natural-fawn-toy', 'ТРИОЛ Игрушка NATURAL для кошек из натуральных материалов "Олененок Кантри"', '100 мм', 'Триол (Triol)', 285, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (40, 'triol-cork-star-feather-toy', 'ТРИОЛ Игрушка для кошек из пробки "Звездочка с перьями"', '80/150 мм', 'Триол (Triol)', 171, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (41, 'triol-feather-ball-toy', 'ТРИОЛ Игрушка для кошек "Шар с перьями"', 'd50/200 мм', 'Триол (Triol)', 359, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (42, 'triol-mitten-teaser-new-year', 'ТРИОЛ Игрушка-дразнилка для кошек "Варежка", серия NEW YEAR', '80/400 мм', 'Триол (Triol)', 297, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (43, 'triol-santa-teaser-new-year', 'ТРИОЛ Игрушка-дразнилка для кошек "Дед Мороз", серия NEW YEAR', '110/400 мм', 'Триол (Triol)', 297, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (44, 'triol-sisal-spool-toy', 'ТРИОЛ Игрушка для кошек из сизаля "Катушка"', '75 мм', 'Триол (Triol)', 308, NULL, 'Новинка', 'from-[#eef8e9] to-[#f4fce9]', NULL),
+    (45, 'triol-be-trendy-brown-harness-l', 'ТРИОЛ Шлейка-жилетка мягкая коричневая L, серия BE TRENDY', 'обхват груди 480–540 мм', 'Триол (Triol)', 1523, NULL, 'Новинка', 'from-[#eaf4ff] to-[#f4faff]', NULL),
+    (46, 'triol-be-trendy-brown-harness-m', 'ТРИОЛ Шлейка-жилетка мягкая коричневая M, серия BE TRENDY', 'обхват груди 440–480 мм', 'Триол (Triol)', 1490, NULL, 'Новинка', 'from-[#eaf4ff] to-[#f4faff]', NULL),
+    (47, 'triol-be-trendy-brown-harness-s', 'ТРИОЛ Шлейка-жилетка мягкая коричневая S, серия BE TRENDY', 'обхват груди 360–440 мм', 'Триол (Triol)', 1458, NULL, 'Новинка', 'from-[#eaf4ff] to-[#f4faff]', NULL),
+    (48, 'triol-be-trendy-brown-harness-xs', 'ТРИОЛ Шлейка-жилетка мягкая коричневая XS, серия BE TRENDY', 'обхват груди 310–360 мм', 'Триол (Triol)', 1426, NULL, NULL, 'from-[#eaf4ff] to-[#f4faff]', NULL),
+    (49, 'triol-insulated-turquoise-harness-xs', 'ТРИОЛ Шлейка-жилетка мягкая утепленная бирюзовая XS', 'обхват груди 320–350 мм', 'Триол (Triol)', 949, NULL, 'Новинка', 'from-[#eaf4ff] to-[#f4faff]', NULL),
+    (50, 'triol-insulated-lilac-harness-m', 'ТРИОЛ Шлейка-жилетка мягкая утепленная сиреневая M', 'обхват груди 400–450 мм', 'Триол (Triol)', 1343, NULL, 'Новинка', 'from-[#eaf4ff] to-[#f4faff]', NULL),
+    (51, 'triol-insulated-lilac-harness-s', 'ТРИОЛ Шлейка-жилетка мягкая утепленная сиреневая S', 'обхват груди 360–390 мм', 'Триол (Triol)', 1274, NULL, 'Новинка', 'from-[#eaf4ff] to-[#f4faff]', NULL)
+  ) AS v(n, slug, name, subtitle, manufacturer, price, old_price, badge, color, group_key);
+END $$;
